@@ -1,0 +1,13 @@
+<svg overflow="visible" width="48.4" height="48.4" viewBox="0 0 48.4 48.4" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="glow73" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <circle cx="24.2" cy="24.2" r="8.5" fill="#73FF00" filter="url(#glow73)"/>
+</svg>

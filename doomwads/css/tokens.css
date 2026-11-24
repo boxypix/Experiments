@@ -1,0 +1,128 @@
+:root {
+  /* Brand / interface colors */
+  --doom-gray: #979797;
+  --doom-gray-muted: #878787;
+  --doom-green: #73ff00;
+  --doom-green-hover: #58c300;
+  --doom-red: #ff4126;
+  --doom-red-hot: #f52f13;
+
+  /* Surfaces */
+  --surface-black: #000000;
+  --surface-glass: rgba(0, 0, 0, 0.5);
+  --surface-stroke: rgba(255, 255, 255, 0.1);
+  --border-glass: rgba(255, 255, 255, 0.12);
+  --border-stroke: rgba(255, 255, 255, 0.02);
+  --border-field: #313131;
+  --border-field-hover: #7c7c7c;
+
+  /* Layout */
+  --panel-width: 320px;
+  --panel-content-width: 272px;
+  --overlay-profile-width: 300px;
+  --overlay-addwad-width: 480px;
+  --radius-card: 20px;
+  --radius-btn: 8px;
+  --radius-avatar: 8px;
+  --blur-glass: 14px;
+
+  /* Typography */
+  --font: "Tilda Sans", sans-serif;
+  --white: #ffffff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--font);
+  color: var(--white);
+  background: var(--surface-black);
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ——— Text styles ——— */
+.text-h1 {
+  margin: 0;
+  font-size: 50px;
+  font-weight: 900;
+  line-height: normal;
+}
+
+.text-h2 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 900;
+  line-height: normal;
+}
+
+.text-h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.text-body {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.text-card-header {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 900;
+  line-height: normal;
+}
+
+.text-top-menu {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.text-links {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: normal;
+}
+
+.text-gray {
+  color: var(--doom-gray);
+}
+
+.text-muted {
+  color: var(--doom-gray-muted);
+}
+
+.text-green {
+  color: var(--doom-green);
+}
+
+.text-red {
+  color: var(--doom-red-hot);
+}

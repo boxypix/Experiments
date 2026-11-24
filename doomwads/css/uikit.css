@@ -1,0 +1,501 @@
+/* ——— Recolorable SVG icons (mask, data-URI for file:// + server) ——— */
+/* Source SVGs: images/icons/*.svg */
+.ui-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.ui-icon--team {
+  width: 20px;
+  height: 18px;
+  --icon: url("data:image/svg+xml,%3Csvg%20width%3D%2220%22%20height%3D%2218%22%20viewBox%3D%220%200%2020%2018%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cpath%20d%3D%22M14.4062%203.80469C13.4297%203.80469%2012.6328%203.00781%2012.6328%202.03125C12.6328%201.05469%2013.4297%200.257812%2014.4062%200.257812C15.3906%200.257812%2016.1797%201.05469%2016.1797%202.03125C16.1797%203.00781%2015.3906%203.80469%2014.4062%203.80469ZM5.57812%203.80469C4.60156%203.80469%203.80469%203.00781%203.80469%202.03125C3.80469%201.05469%204.60156%200.257812%205.57812%200.257812C6.5625%200.257812%207.35156%201.05469%207.35156%202.03125C7.35156%203.00781%206.5625%203.80469%205.57812%203.80469ZM5.57812%2011.3203C5.32812%2011.3203%205.23438%2011.4844%205.05469%2012.0234C4.78906%2012.7969%204.02344%2016.0078%203.76562%2016.9531C3.61719%2017.4688%203.32812%2017.6953%202.9375%2017.6953C2.38281%2017.6953%202.03906%2017.1875%202.1875%2016.6484C2.24219%2016.4531%203.35156%2011.7969%203.51562%2010.8359C3.64062%2010.0859%203.67188%208.60938%203.67969%207.72656C3.67969%207.625%203.5625%207.59375%203.50781%207.67188C2.90625%208.53125%201.97656%209.85156%201.77344%2010.0859C1.51562%2010.375%201.10156%2010.4297%200.765625%2010.2344C0.328125%209.99219%200.21875%209.52344%200.414062%209.1875C0.46875%209.07812%200.5625%208.96094%200.632812%208.85156L2.64844%205.85156C3.25781%204.96094%204.00781%204.48438%205.57812%204.48438C7.15625%204.48438%207.90625%204.96094%208.51562%205.85156L10.5312%208.85156C10.6016%208.96094%2010.6953%209.07812%2010.75%209.1875C10.9453%209.52344%2010.8359%209.99219%2010.3906%2010.2344C10.0625%2010.4297%209.64844%2010.375%209.39062%2010.0859C9.1875%209.85156%208.25781%208.53125%207.65625%207.67188C7.60156%207.59375%207.48438%207.625%207.48438%207.72656C7.49219%208.60938%207.52344%2010.0859%207.64844%2010.8359C7.8125%2011.7969%208.92188%2016.4531%208.97656%2016.6484C9.125%2017.1875%208.78125%2017.6953%208.22656%2017.6953C7.83594%2017.6953%207.54688%2017.4688%207.39844%2016.9531C7.14062%2016.0078%206.375%2012.7969%206.10938%2012.0234C5.92969%2011.4844%205.83594%2011.3203%205.57812%2011.3203ZM17.8047%2016.6484C17.9531%2017.1875%2017.6094%2017.6953%2017.0547%2017.6953C16.6641%2017.6953%2016.375%2017.4688%2016.2266%2016.9531C15.9688%2016.0078%2015.1953%2012.7969%2014.9375%2012.0234C14.7578%2011.4844%2014.6641%2011.3203%2014.4062%2011.3203C14.1562%2011.3203%2014.0625%2011.4844%2013.875%2012.0234C13.6172%2012.7969%2012.8516%2016.0078%2012.5938%2016.9531C12.4453%2017.4688%2012.1562%2017.6953%2011.7578%2017.6953C11.2109%2017.6953%2010.8672%2017.1875%2011.0156%2016.6484C11.0703%2016.4531%2012.1797%2011.7969%2012.3438%2010.8359C12.4688%2010.0859%2012.5%208.60938%2012.5%207.72656C12.5%207.625%2012.3906%207.59375%2012.3359%207.67188C12.0156%208.125%2011.6641%208.63281%2011.3359%209.10156C11.2891%208.98438%2011.1016%208.67188%2011%208.53906L10.3359%207.54688L11.4766%205.85156C12.0781%204.96094%2012.8359%204.48438%2014.4062%204.48438C15.9844%204.48438%2016.7344%204.96094%2017.3438%205.85156L19.3594%208.85156C19.4297%208.96094%2019.5156%209.07812%2019.5781%209.1875C19.7734%209.52344%2019.6641%209.99219%2019.2188%2010.2344C18.8906%2010.4297%2018.4766%2010.375%2018.2188%2010.0859C18.0156%209.85156%2017.0859%208.53125%2016.4844%207.67188C16.4297%207.59375%2016.3125%207.625%2016.3125%207.72656C16.3203%208.60938%2016.3516%2010.0859%2016.4766%2010.8359C16.6406%2011.7969%2017.75%2016.4531%2017.8047%2016.6484Z%22%20fill%3D%22white%22%2F%3E%20%3C%2Fsvg%3E");
+}
+
+.ui-icon--game {
+  width: 24px;
+  height: 18px;
+  --icon: url("data:image/svg+xml,%3Csvg%20width%3D%2224%22%20height%3D%2218%22%20viewBox%3D%220%200%2024%2018%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cpath%20d%3D%22M3.86719%2016.2969C2.10156%2016.2969%200.789062%2015.1562%200.789062%2013.1797C0.789062%2012.3203%200.953125%2011.3672%201.26562%2010.3438C1.72656%208.79688%202.52344%206.71875%203.27344%205.14062C3.92188%203.77344%204.33594%202.98438%206.10156%202.59375C7.60156%202.25%209.60938%202.03906%2012%202.03906C14.3906%202.03906%2016.3984%202.25%2017.8984%202.59375C19.6641%202.98438%2020.0781%203.77344%2020.7266%205.14062C21.4766%206.71875%2022.2734%208.79688%2022.7344%2010.3438C23.0391%2011.3672%2023.2109%2012.3203%2023.2109%2013.1797C23.2109%2015.1562%2021.8984%2016.2969%2020.1328%2016.2969C18.8281%2016.2969%2017.9453%2015.7734%2017.1875%2015.0078L15.9297%2013.6953C15.75%2013.5078%2015.625%2013.4297%2015.3828%2013.4297H8.61719C8.375%2013.4297%208.25%2013.5078%208.0625%2013.6953L6.8125%2015.0078C6.0625%2015.7812%205.17188%2016.2969%203.86719%2016.2969ZM5.46875%207.83594C5.46875%208.35156%205.80469%208.6875%206.34375%208.6875H7.4375V9.71875C7.4375%2010.2656%207.78125%2010.6172%208.3125%2010.6172C8.83594%2010.6172%209.17969%2010.2656%209.17969%209.71875V8.6875H10.2031C10.7734%208.6875%2011.1406%208.35156%2011.1406%207.83594C11.1406%207.32031%2010.7734%206.98438%2010.2031%206.98438H9.17969V5.95312C9.17969%205.41406%208.83594%205.05469%208.3125%205.05469C7.78125%205.05469%207.4375%205.41406%207.4375%205.95312V6.98438H6.34375C5.80469%206.98438%205.46875%207.32031%205.46875%207.83594ZM16.9688%207.83594C17.6719%207.83594%2018.2188%207.29688%2018.2188%206.59375C18.2188%205.89062%2017.6719%205.34375%2016.9688%205.34375C16.2734%205.34375%2015.7109%205.89062%2015.7109%206.59375C15.7109%207.29688%2016.2734%207.83594%2016.9688%207.83594ZM14.5781%2010.2734C15.2812%2010.2734%2015.8359%209.72656%2015.8359%209.03125C15.8359%208.32812%2015.2812%207.78125%2014.5781%207.78125C13.8828%207.78125%2013.3281%208.32812%2013.3281%209.03125C13.3281%209.72656%2013.8828%2010.2734%2014.5781%2010.2734Z%22%20fill%3D%22white%22%2F%3E%20%3C%2Fsvg%3E");
+}
+
+.ui-icon--add {
+  --icon: url("data:image/svg+xml,%3Csvg%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2018%2018%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cpath%20d%3D%22M3.84375%2010.4375C3.14844%2010.4375%202.57812%209.86719%202.57812%209.17188C2.57812%208.46875%203.14844%207.90625%203.84375%207.90625H7.73438V4.01562C7.73438%203.32031%208.29688%202.75%209%202.75C9.69531%202.75%2010.2656%203.32031%2010.2656%204.01562V7.90625H14.1484C14.8516%207.90625%2015.4141%208.46875%2015.4141%209.17188C15.4141%209.86719%2014.8516%2010.4375%2014.1484%2010.4375H10.2656V14.3203C10.2656%2015.0156%209.69531%2015.5859%209%2015.5859C8.29688%2015.5859%207.73438%2015.0156%207.73438%2014.3203V10.4375H3.84375Z%22%20fill%3D%22white%22%2F%3E%20%3C%2Fsvg%3E");
+}
+
+.ui-icon--arrow {
+  --icon: url("data:image/svg+xml,%3Csvg%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2018%2018%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cpath%20d%3D%22M9%2017.0547C4.64844%2017.0547%201.10938%2013.5156%201.10938%209.16406C1.10938%204.80469%204.64844%201.27344%209%201.27344C13.3594%201.27344%2016.8906%204.80469%2016.8906%209.16406C16.8906%2013.5156%2013.3594%2017.0547%209%2017.0547ZM12.8906%209.16406C12.8906%208.89844%2012.8047%208.64062%2012.5625%208.38281L10.1719%205.89844C10.0078%205.73438%209.83594%205.64062%209.58594%205.64062C9.11719%205.64062%208.79688%206.04688%208.79688%206.46875C8.79688%206.71094%208.89844%206.92969%209.07031%207.09375L9.96875%207.9375L10.5469%208.27344L9.4375%208.1875H5.95312C5.4375%208.1875%205%208.61719%205%209.16406C5%209.70312%205.4375%2010.1328%205.95312%2010.1328H9.4375L10.5469%2010.0469L9.96875%2010.3828L9.07031%2011.2266C8.89844%2011.3906%208.79688%2011.6094%208.79688%2011.8516C8.79688%2012.2812%209.11719%2012.6797%209.58594%2012.6797C9.83594%2012.6797%2010.0078%2012.5859%2010.1719%2012.4219L12.5625%209.9375C12.8047%209.67969%2012.8906%209.42188%2012.8906%209.16406Z%22%20fill%3D%22white%22%2F%3E%20%3C%2Fsvg%3E");
+}
+
+.ui-icon--box {
+  --icon: url("data:image/svg+xml,%3Csvg%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2018%2018%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cpath%20d%3D%22M13.4844%205.85156L6.26562%201.9375L7.46875%201.28125C7.95312%201.02344%208.47656%200.882812%209%200.882812C9.52344%200.882812%2010.0469%201.02344%2010.5312%201.28125L15.625%204.04688C15.8281%204.15625%2016%204.27344%2016.1484%204.40625L13.4844%205.85156ZM9%208.27344L1.85156%204.40625C1.99219%204.27344%202.17188%204.15625%202.375%204.04688L4.91406%202.66406L12.0938%206.59375L9%208.27344ZM9.63281%2017.2266V9.42969L16.6875%205.57031C16.7031%205.66406%2016.7109%205.76562%2016.7109%205.89062V12.1484C16.7109%2013.1641%2016.3594%2013.6484%2015.5625%2014.0781L10.0078%2017.0859C9.88281%2017.1562%209.75781%2017.2109%209.63281%2017.2266ZM8.35938%2017.2266C8.23438%2017.2109%208.10938%2017.1562%207.98438%2017.0859L2.42969%2014.0781C1.63281%2013.6484%201.28125%2013.1641%201.28125%2012.1484V5.89062C1.28125%205.76562%201.28906%205.66406%201.30469%205.57031L8.35938%209.42969V17.2266Z%22%20fill%3D%22white%22%2F%3E%20%3C%2Fsvg%3E");
+}
+
+.ui-icon--close {
+  --icon: url("data:image/svg+xml,%3Csvg%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2018%2018%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cpath%20d%3D%22M14.8438%2013.2266C15.3125%2013.7031%2015.3047%2014.5156%2014.8203%2015C14.3359%2015.4922%2013.5234%2015.4922%2013.0469%2015.0234L9%2010.9688L4.9375%2015.0234C4.49219%2015.4688%203.64844%2015.4844%203.16406%2015.0078C2.67969%2014.5312%202.6875%2013.6875%203.14844%2013.2344L7.20312%209.17969L3.14844%205.11719C2.69531%204.67188%202.67969%203.82812%203.16406%203.34375C3.64844%202.85938%204.49219%202.875%204.9375%203.32812L9%207.38281L13.0469%203.32812C13.5234%202.85938%2014.3359%202.86719%2014.8203%203.35156C15.3125%203.83594%2015.3125%204.64844%2014.8438%205.125L10.7891%209.17969L14.8438%2013.2266Z%22%20fill%3D%22white%22%2F%3E%20%3C%2Fsvg%3E");
+}
+
+.ui-icon--chevron {
+  --icon: url("data:image/svg+xml,%3Csvg%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2018%2018%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cpath%20d%3D%22M9%2013.5156C8.57812%2013.5156%208.23438%2013.3594%207.88281%2013.0078L2.5%207.5C2.24219%207.23438%202.11719%206.9375%202.11719%206.57031C2.11719%205.82812%202.71875%205.22656%203.45312%205.22656C3.82812%205.22656%204.16406%205.38281%204.44531%205.66406L9.00781%2010.375L13.5625%205.66406C13.8359%205.375%2014.1797%205.22656%2014.5469%205.22656C15.2734%205.22656%2015.875%205.82812%2015.875%206.57031C15.875%206.9375%2015.7578%207.24219%2015.5%207.5L10.1172%2013.0078C9.77344%2013.3516%209.42969%2013.5078%209%2013.5156Z%22%20fill%3D%22white%22%2F%3E%20%3C%2Fsvg%3E");
+}
+
+/* ——— Buttons ——— */
+.ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 39px;
+  padding: 8px 12px;
+  border-radius: var(--radius-btn);
+  border: 2px solid transparent;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: normal;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.ui-button:disabled,
+.ui-button.is-disabled {
+  pointer-events: none;
+  background: var(--border-field);
+  border-color: var(--border-field);
+  color: #000;
+}
+
+/* Green fill */
+.ui-button-fill-2 {
+  background: var(--doom-green);
+  border-color: var(--doom-green);
+  color: #000;
+}
+
+.ui-button-fill-2:hover:not(:disabled) {
+  background: var(--doom-green-hover);
+  border-color: var(--doom-green-hover);
+}
+
+/* Red fill */
+.ui-button-fill-1 {
+  background: var(--doom-red);
+  border-color: var(--doom-red);
+  color: #000;
+}
+
+.ui-button-fill-1:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+/* Gray stroke */
+.ui-button-stroke {
+  background: var(--surface-stroke);
+  border-color: var(--border-stroke);
+  color: var(--white);
+}
+
+.ui-button-stroke:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.ui-button-stroke:disabled,
+.ui-button-stroke.is-disabled {
+  opacity: 0.4;
+  background: var(--surface-stroke);
+  border-color: var(--border-stroke);
+  color: var(--white);
+}
+
+.ui-button--icon-only {
+  width: 46px;
+  min-width: 46px;
+  padding-inline: 12px;
+}
+
+/* ——— Field ——— */
+.ui-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  padding: 8px 12px;
+  border-radius: var(--radius-btn);
+  border: 2px solid var(--border-field);
+  background: var(--surface-black);
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ui-field::placeholder {
+  color: var(--white);
+  opacity: 0.3;
+}
+
+.ui-field:hover {
+  border-color: var(--border-field-hover);
+}
+
+.ui-field:focus {
+  border-color: var(--white);
+  box-shadow: 0 0 6.75px rgba(255, 255, 255, 0.25);
+}
+
+.ui-field.is-error,
+.ui-field:invalid:not(:placeholder-shown) {
+  border-color: var(--doom-red);
+}
+
+/* ——— Players counter ——— */
+.ui-players {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--doom-red-hot);
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* ——— Avatar ——— */
+.ui-avatar {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-avatar);
+  background: #212121;
+  border: 2px solid transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.ui-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ui-avatar--lg {
+  width: 132px;
+  height: 132px;
+  border-radius: var(--radius-card);
+  cursor: default;
+}
+
+.ui-avatar.is-selected {
+  border-color: var(--white);
+}
+
+/* ——— Grid card ——— */
+.ui-grid-card1 {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+  width: 100%;
+  max-width: 300px;
+  padding: 20px;
+  border-radius: var(--radius-card);
+  border: 2px solid rgba(255, 255, 255, 0.07);
+  background: var(--surface-glass);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  overflow: hidden;
+  isolation: isolate;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.ui-grid-card1 > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Bottom hazard pattern — parallax scroll on hover */
+.ui-grid-card1::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 50px;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("../images/ui_fx_anim1.png");
+  background-repeat: repeat-x;
+  background-size: 124px 50px;
+  background-position: 0 100%;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.ui-grid-card1__pic {
+  width: 100%;
+  aspect-ratio: 404 / 192;
+  overflow: hidden;
+}
+
+.ui-grid-card1__pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ui-grid-card1__desc {
+  margin: 0;
+  min-height: 60px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--doom-gray-muted);
+  transition: color 0.2s ease;
+}
+
+.ui-grid-card1__btn {
+  width: 100%;
+  min-height: auto;
+  padding: 12px;
+  font-size: 18px;
+}
+
+.ui-grid-card1:hover {
+  border: 2px solid var(--doom-red-hot);
+  box-shadow: 0 0 40px 0 #f52f13;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.5) 56%,
+    rgba(245, 47, 19, 0.5) 100%
+  );
+}
+
+.ui-grid-card1:hover::after {
+  opacity: 1;
+  animation: card-fx-parallax 6s linear infinite;
+}
+
+.ui-grid-card1:hover .ui-grid-card1__desc {
+  color: var(--white);
+}
+
+@keyframes card-fx-parallax {
+  from {
+    background-position: 0 100%;
+  }
+  to {
+    background-position: -124px 100%;
+  }
+}
+
+/* ——— WAD list element ——— */
+.ui-wadlist-element {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 68px;
+  padding: 10px 12px;
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--surface-glass);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.ui-wadlist-element__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ui-wadlist-element__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ui-wadlist-element__meta {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.ui-wadlist-element__size {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--doom-gray);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.ui-wadlist-element__date {
+  margin: 0;
+  color: var(--doom-gray-muted);
+  font-size: 16px;
+  font-weight: 500;
+  opacity: 0.5;
+}
+
+.ui-wadlist-element:hover {
+  border-color: var(--doom-red-hot);
+  background: linear-gradient(
+    270deg,
+    rgba(0, 0, 0, 0.5) 56%,
+    rgba(245, 47, 19, 0.5) 100%
+  );
+}
+
+.ui-wadlist-element:hover .ui-wadlist-element__size {
+  color: var(--white);
+}
+
+/* ——— Overlay window shell ——— */
+.ui-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.9);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.ui-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.ui-window {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 20px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-glass);
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.55);
+}
+
+.ui-window__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  width: 100%;
+}
+
+.ui-window__title {
+  flex: 1;
+  margin: 0;
+  font-size: 32px;
+  font-weight: 900;
+  line-height: normal;
+  color: var(--white);
+}
+
+.ui-window--profile {
+  width: var(--overlay-profile-width);
+}
+
+.ui-window--addwad {
+  width: min(100%, var(--overlay-addwad-width));
+}
+
+.ui-window__body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.ui-window__legal {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--doom-gray);
+}
+
+.ui-window__legal-sm {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--doom-gray);
+}
+
+.ui-avatar-selector {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  width: 256px;
+  max-width: 100%;
+}
+
+.ui-avatar-selector .ui-avatar {
+  width: 100%;
+  aspect-ratio: 1;
+  height: auto;
+}
+
+.ui-window__preview {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.ui-window__pic {
+  width: 100%;
+  aspect-ratio: 404 / 192;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.ui-window__pic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ui-window__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.ui-window__row .ui-field {
+  flex: 1;
+}
+
+.ui-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  border-radius: 39px;
+  background: var(--doom-green);
+  color: #000;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 19px;
+}

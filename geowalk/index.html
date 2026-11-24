@@ -1852,6 +1852,7 @@
     <script src="modules/car-pins.js"></script>
     <script src="modules/giant-mob.js"></script>
     <script src="modules/wood-terrain-extrusion.js"></script>
+    <script src="modules/realworld-3d.js"></script>
 
     <script>
     "use strict";
@@ -3052,6 +3053,9 @@
         }
         if (window.GeowalkWoodTerrainExtrude) {
             try { GeowalkWoodTerrainExtrude.setup(map, woodTerrainOptionsFromConfig()); } catch (err) { console.warn("Wood:", err); }
+        }
+        if (window.GeowalkRealworld) {
+            try { GeowalkRealworld.setup(map); } catch (err) { console.warn("Realworld:", err); }
         }
         if (window.GeowalkCarPins) {
             try { GeowalkCarPins.setup(map); } catch (err) { console.warn("Car pins:", err); }
@@ -6589,7 +6593,7 @@
             if (!dark && !thin) continue;
             if (typeof w16 === "number") {
                 const low = Math.max(0, w16);
-                const high = Math.max(typeof w20 === "number" ? w20 : low, dark ? 26 : 18);
+                const high = Math.max(typeof w20 === "number" ? w20 : low, dark ? 38 : 26);
                 if (high > low + 0.5) {
                     const mid = Math.max(low, low + (high - low) * 0.45);
                     try {
@@ -6677,6 +6681,9 @@
             try {
                 GeowalkWoodTerrainExtrude.setup(map, woodTerrainOptionsFromConfig());
             } catch (err) { console.warn("Wood terrain extrude:", err); }
+        }
+        if (window.GeowalkRealworld) {
+            try { GeowalkRealworld.setup(map); } catch (err) { console.warn("Realworld:", err); }
         }
         if (window.GeowalkCarPins) {
             try { GeowalkCarPins.setup(map); } catch (err) { console.warn("Car pins:", err); }
@@ -7549,6 +7556,14 @@
                 dt
             });
         }
+        let worldNeedsRepaint = false;
+        if (window.GeowalkRealworld && ready) {
+            worldNeedsRepaint = !!GeowalkRealworld.tick({
+                lng: player.lng,
+                lat: player.lat,
+                dt
+            });
+        }
         let woodNeedsRepaint = false;
         if (window.GeowalkWoodTerrainExtrude && ready) {
             woodNeedsRepaint = !!GeowalkWoodTerrainExtrude.tick({
@@ -7576,7 +7591,7 @@
                 dt
             });
         }
-        if (ready && (camChanged || originShifted || isCarLikeMode() || renderSimActive || sky3dActive || skyboxActive || skyboxNeedsRepaint || weatherActive || woodNeedsRepaint || weatherNeedsRepaint || dustNeedsRepaint)) {
+        if (ready && (camChanged || originShifted || isCarLikeMode() || renderSimActive || sky3dActive || skyboxActive || skyboxNeedsRepaint || weatherActive || woodNeedsRepaint || weatherNeedsRepaint || dustNeedsRepaint || worldNeedsRepaint)) {
             map.triggerRepaint();
         }
         let carMapRect = null;

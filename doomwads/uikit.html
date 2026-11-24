@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wad Nest — UI Kit</title>
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon" />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/uikit.css" />
+    <style>
+      body {
+        padding: 40px;
+        background: #111 url("images/bg_pic.jpg") center / cover fixed;
+      }
+      .kit {
+        max-width: 960px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+      }
+      .kit section {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 24px;
+        border-radius: 20px;
+        background: rgba(0, 0, 0, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(14px);
+      }
+      .kit h1 {
+        margin: 0 0 8px;
+      }
+      .kit h2 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+      .swatch {
+        width: 72px;
+        height: 72px;
+        border-radius: 12px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        padding: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        color: #000;
+      }
+      .swatch--gray { background: var(--doom-gray); }
+      .swatch--green { background: var(--doom-green); }
+      .swatch--red { background: var(--doom-red); }
+      .type-sample { display: flex; flex-direction: column; gap: 8px; }
+      .icons-demo .ui-icon { color: var(--white); }
+      .icons-demo .ui-icon.is-green { color: var(--doom-green); }
+      .icons-demo .ui-icon.is-red { color: var(--doom-red-hot); }
+      .icons-demo .ui-icon.is-black {
+        color: #000;
+        background-color: #000;
+        padding: 8px;
+        border-radius: 6px;
+        background-clip: content-box;
+        box-shadow: inset 0 0 0 40px var(--doom-green);
+      }
+      a.back {
+        color: var(--doom-green);
+        font-weight: 500;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="kit">
+      <div>
+        <a class="back" href="index.html">← Main page</a>
+        <h1 class="text-h1">UI Kit</h1>
+      </div>
+
+      <section>
+        <h2>Colors</h2>
+        <div class="row">
+          <div class="swatch swatch--gray">gray</div>
+          <div class="swatch swatch--green">green</div>
+          <div class="swatch swatch--red">red</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Typography</h2>
+        <div class="type-sample">
+          <p class="text-h1">H1 50 black</p>
+          <p class="text-h2">H2 32 black</p>
+          <p class="text-h3">H3 22 bold</p>
+          <p class="text-body">body 16 medium</p>
+          <p class="text-card-header">card header 32 black</p>
+          <p class="text-top-menu">top menu 16 bold</p>
+          <p class="text-links text-green">links 14 medium</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>ui_icons</h2>
+        <div class="row icons-demo">
+          <span class="ui-icon ui-icon--add" title="add"></span>
+          <span class="ui-icon ui-icon--arrow" title="arrow"></span>
+          <span class="ui-icon ui-icon--box" title="box"></span>
+          <span class="ui-icon ui-icon--chevron" title="chevron"></span>
+          <span class="ui-icon ui-icon--close" title="close"></span>
+          <span class="ui-icon ui-icon--game" title="game"></span>
+          <span class="ui-icon ui-icon--team is-red" title="team"></span>
+          <span class="ui-icon ui-icon--add is-green" title="add green"></span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Buttons</h2>
+        <div class="row">
+          <button type="button" class="ui-button ui-button-fill-2">
+            <span class="ui-icon ui-icon--add"></span> ui_button_fill_2
+          </button>
+          <button type="button" class="ui-button ui-button-fill-1">
+            <span class="ui-icon ui-icon--game"></span> ui_button_fill_1
+          </button>
+          <button type="button" class="ui-button ui-button-stroke">ui_button_stroke</button>
+          <button type="button" class="ui-button ui-button-stroke ui-button--icon-only">
+            <span class="ui-icon ui-icon--close"></span>
+          </button>
+          <button type="button" class="ui-button ui-button-fill-2" disabled>disabled</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>ui_field</h2>
+        <div class="row" style="max-width: 320px; width: 100%">
+          <input class="ui-field" placeholder="empty / placeholder" />
+          <input class="ui-field" value="normal value" />
+        </div>
+      </section>
+
+      <section>
+        <h2>ui_players</h2>
+        <div class="ui-players">
+          <span class="ui-icon ui-icon--team"></span>
+          <span>1–8 players</span>
+        </div>
+      </section>
+
+      <section>
+        <h2>ui_avatar</h2>
+        <div class="row">
+          <div class="ui-avatar"><img src="images/avas/ava_1.jpg" alt="" /></div>
+          <div class="ui-avatar is-selected"><img src="images/avas/ava_2.jpg" alt="" /></div>
+          <div class="ui-avatar ui-avatar--lg"><img src="images/avas/ava_3.jpg" alt="" /></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>ui_grid_card1</h2>
+        <div class="row">
+          <article class="ui-grid-card1">
+            <div class="ui-grid-card1__pic">
+              <img src="images/ui_grid_pics_coop.png" alt="" />
+            </div>
+            <h3 class="text-card-header">Co-op</h3>
+            <p class="ui-grid-card1__desc">Hover me for hover state.</p>
+            <div class="ui-players">
+              <span class="ui-icon ui-icon--team"></span>
+              <span>1–8 players</span>
+            </div>
+            <button type="button" class="ui-button ui-button-fill-1 ui-grid-card1__btn">
+              <span class="ui-icon ui-icon--game"></span> Create Party
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>ui_wadlist_element</h2>
+        <div style="width: 272px; display: flex; flex-direction: column; gap: 11px">
+          <div class="ui-wadlist-element">
+            <div class="ui-wadlist-element__info">
+              <p class="ui-wadlist-element__title">Freedoom</p>
+              <div class="ui-wadlist-element__meta">
+                <span class="ui-wadlist-element__size">
+                  <span class="ui-icon ui-icon--box"></span> 8 mb
+                </span>
+                <span class="ui-wadlist-element__date">Today</span>
+              </div>
+            </div>
+            <button type="button" class="ui-button ui-button-stroke ui-button--icon-only">
+              <span class="ui-icon ui-icon--arrow"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

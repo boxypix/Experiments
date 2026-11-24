@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wad Nest</title>
+    <meta
+      name="description"
+      content="Play Doom and wad-mods online with friends. Create a party, share the link, and load your favorite WAD files."
+    />
+    <link rel="canonical" href="https://boxypix.github.io/Experiments/doomwads/index.html" />
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon" />
+
+    <!-- Open Graph / social share -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Wad Nest" />
+    <meta property="og:title" content="Wad Nest" />
+    <meta
+      property="og:description"
+      content="Play Doom and wad-mods online with friends. Create a party, share the link, and load your favorite WAD files."
+    />
+    <meta property="og:url" content="https://boxypix.github.io/Experiments/doomwads/index.html" />
+    <meta property="og:image" content="https://boxypix.github.io/Experiments/doomwads/cover_main.jpg" />
+    <meta property="og:image:alt" content="Wad Nest — play Doom and WAD mods online" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Wad Nest" />
+    <meta
+      name="twitter:description"
+      content="Play Doom and wad-mods online with friends. Create a party, share the link, and load your favorite WAD files."
+    />
+    <meta name="twitter:image" content="https://boxypix.github.io/Experiments/doomwads/cover_main.jpg" />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/uikit.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+  </head>
+  <body>
+    <div class="page-shell" id="app">
+      <div class="page-shell__bg" id="bg-slideshow" aria-hidden="true">
+        <div class="bg-slide is-active">
+          <img src="images/bgs/bg_pic1.jpg" alt="" />
+        </div>
+        <div class="bg-slide">
+          <img src="images/bgs/bg_pic2.jpg" alt="" />
+        </div>
+        <div class="bg-slide">
+          <img src="images/bgs/bg_pic3.jpg" alt="" />
+        </div>
+        <div class="bg-slide">
+          <img src="images/bgs/bg_pic4.jpg" alt="" />
+        </div>
+        <div class="bg-slide">
+          <img src="images/bgs/bg_pic5.jpg" alt="" />
+        </div>
+      </div>
+
+      <!-- 1. Menu + profile -->
+      <header class="menu">
+        <button type="button" class="menu__logo" id="btn-logo" aria-label="Wad Nest home">
+          <img src="images/logo.png" alt="Wad Nest" />
+        </button>
+
+        <nav class="menu__links" aria-label="Main">
+          <a class="menu__link text-top-menu" href="#play">Play</a>
+          <a class="menu__link text-top-menu" href="#credits">Credits</a>
+          <a class="menu__link text-top-menu" href="#guides">Guides</a>
+        </nav>
+
+        <button type="button" class="profile-block" id="btn-profile" aria-haspopup="dialog">
+          <span class="profile-block__stack">
+            <span class="profile-block__name" id="profile-name">Player</span>
+            <span class="profile-block__meta text-links">
+              <span class="profile-block__mods" id="mods-counter">7 mods</span>
+              <span class="profile-block__change">Change name</span>
+            </span>
+          </span>
+          <span class="ui-avatar" id="profile-avatar" aria-hidden="true">
+            <img src="images/avas/ava_1.jpg" alt="" data-avatar="ava_1" />
+          </span>
+        </button>
+      </header>
+
+      <!-- 2. Page: content + panel -->
+      <main class="page" id="main-page">
+        <section class="content" id="content">
+          <div class="content__top">
+            <div class="h1-header">
+              <h1 class="text-h1">Create a party</h1>
+              <span class="text-h1 h1-header__online">online</span>
+              <span class="online-pulse" aria-hidden="true">
+                <img class="online-pulse__state online-pulse__state--on" src="images/fx/ui_fx_online1_on.svg" alt="" width="48" height="48" />
+                <img class="online-pulse__state online-pulse__state--off" src="images/fx/ui_fx_online1_off.svg" alt="" width="24" height="24" />
+              </span>
+            </div>
+
+            <div class="content__lead">
+              <p class="content__lead-title">Play Doom and wad-mods</p>
+              <p class="content__lead-text">
+                How it works:<br />
+                Create a party → Share the link → Play together
+              </p>
+            </div>
+
+            <div class="cards-row">
+              <article class="ui-grid-card1">
+                <div class="ui-grid-card1__pic">
+                  <img src="images/ui_grid_pics_coop.png" alt="" />
+                </div>
+                <h2 class="text-card-header">Co-op</h2>
+                <p class="ui-grid-card1__desc">
+                  Team up with friends, fight monsters, and survive together.
+                </p>
+                <div class="ui-players">
+                  <span class="ui-icon ui-icon--team" aria-hidden="true"></span>
+                  <span>1–4 players</span>
+                </div>
+                <button type="button" class="ui-button ui-button-fill-1 ui-grid-card1__btn">
+                  <span class="ui-icon ui-icon--game" aria-hidden="true"></span>
+                  Create Party
+                </button>
+              </article>
+
+              <article class="ui-grid-card1">
+                <div class="ui-grid-card1__pic">
+                  <img src="images/ui_grid_pics_dm.png" alt="" />
+                </div>
+                <h2 class="text-card-header">Deathmatch</h2>
+                <p class="ui-grid-card1__desc">
+                  Every friend is an enemy. Frag them all!
+                </p>
+                <div class="ui-players">
+                  <span class="ui-icon ui-icon--team" aria-hidden="true"></span>
+                  <span>1–8 players</span>
+                </div>
+                <button type="button" class="ui-button ui-button-fill-1 ui-grid-card1__btn">
+                  <span class="ui-icon ui-icon--game" aria-hidden="true"></span>
+                  Create Party
+                </button>
+              </article>
+            </div>
+          </div>
+
+          <div class="content__bottom">
+            <div class="guide" id="guide-tips" aria-live="polite">
+              <div class="guide__tip is-active" data-tip="0">
+                <div class="guide__pic">
+                  <img src="images/gifs/demo1.gif" alt="" />
+                </div>
+                <div class="guide__text">
+                  <p class="guide__title">Bring Your Own WADs</p>
+                  <p class="guide__desc">
+                    Play classic DOOM or explore custom maps and mods. Load your favorite files.
+                  </p>
+                </div>
+              </div>
+
+              <div class="guide__tip" data-tip="1">
+                <div class="guide__pic">
+                  <img src="images/gifs/demo2.gif" alt="" />
+                </div>
+                <div class="guide__text">
+                  <p class="guide__title">Invite Friends to Play</p>
+                  <p class="guide__desc">
+                    Team up for co-op adventures or challenge your friends in deathmatches.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel-playlist" aria-label="WAD playlist">
+          <div class="panel-playlist__header">
+            <h2 class="panel-playlist__title">My WAD Playlist</h2>
+            <span class="ui-badge" id="playlist-count">7</span>
+          </div>
+
+          <p class="panel-playlist__legal">
+            Add your own WAD files to play DOOM and custom maps online with friends.
+          </p>
+
+          <button type="button" class="ui-button ui-button-fill-2" id="btn-add-wad">
+            <span class="ui-icon ui-icon--add" aria-hidden="true"></span>
+            Add WAD
+          </button>
+
+          <a class="text-links panel-playlist__link" href="#find-wads" id="link-find-wads">
+            Where can I find WAD files?
+          </a>
+
+          <div class="panel-playlist__scroll" id="wad-list">
+            <!-- Fish / placeholder items with ui_wadlist_element states -->
+            <div class="ui-wadlist-element">
+              <div class="ui-wadlist-element__info">
+                <p class="ui-wadlist-element__title">Freedoom</p>
+                <div class="ui-wadlist-element__meta">
+                  <span class="ui-wadlist-element__size">
+                    <span class="ui-icon ui-icon--box" aria-hidden="true"></span>
+                    8 mb
+                  </span>
+                  <span class="ui-wadlist-element__date">Today</span>
+                </div>
+              </div>
+              <button type="button" class="ui-button ui-button-stroke ui-button--icon-only" aria-label="Open Freedoom">
+                <span class="ui-icon ui-icon--arrow" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="ui-wadlist-element">
+              <div class="ui-wadlist-element__info">
+                <p class="ui-wadlist-element__title">Cowboys and Aliens</p>
+                <div class="ui-wadlist-element__meta">
+                  <span class="ui-wadlist-element__size">
+                    <span class="ui-icon ui-icon--box" aria-hidden="true"></span>
+                    8 mb
+                  </span>
+                  <span class="ui-wadlist-element__date">Yesterday</span>
+                </div>
+              </div>
+              <button type="button" class="ui-button ui-button-stroke ui-button--icon-only" aria-label="Open Cowboys and Aliens">
+                <span class="ui-icon ui-icon--arrow" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="ui-wadlist-element">
+              <div class="ui-wadlist-element__info">
+                <p class="ui-wadlist-element__title">Alien Vendetta 2</p>
+                <div class="ui-wadlist-element__meta">
+                  <span class="ui-wadlist-element__size">
+                    <span class="ui-icon ui-icon--box" aria-hidden="true"></span>
+                    8 mb
+                  </span>
+                  <span class="ui-wadlist-element__date">12 dec</span>
+                </div>
+              </div>
+              <button type="button" class="ui-button ui-button-stroke ui-button--icon-only" aria-label="Open Alien Vendetta 2">
+                <span class="ui-icon ui-icon--arrow" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="ui-wadlist-element">
+              <div class="ui-wadlist-element__info">
+                <p class="ui-wadlist-element__title">Alien Vendetta</p>
+                <div class="ui-wadlist-element__meta">
+                  <span class="ui-wadlist-element__size">
+                    <span class="ui-icon ui-icon--box" aria-hidden="true"></span>
+                    8 mb
+                  </span>
+                  <span class="ui-wadlist-element__date">2 dec</span>
+                </div>
+              </div>
+              <button type="button" class="ui-button ui-button-stroke ui-button--icon-only" aria-label="Open Alien Vendetta">
+                <span class="ui-icon ui-icon--arrow" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="ui-wadlist-element">
+              <div class="ui-wadlist-element__info">
+                <p class="ui-wadlist-element__title">Heretic</p>
+                <div class="ui-wadlist-element__meta">
+                  <span class="ui-wadlist-element__size">
+                    <span class="ui-icon ui-icon--box" aria-hidden="true"></span>
+                    8 mb
+                  </span>
+                  <span class="ui-wadlist-element__date">30 oct</span>
+                </div>
+              </div>
+              <button type="button" class="ui-button ui-button-stroke ui-button--icon-only" aria-label="Open Heretic">
+                <span class="ui-icon ui-icon--arrow" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="ui-wadlist-element">
+              <div class="ui-wadlist-element__info">
+                <p class="ui-wadlist-element__title">Doom 2: Hell on Earth</p>
+                <div class="ui-wadlist-element__meta">
+                  <span class="ui-wadlist-element__size">
+                    <span class="ui-icon ui-icon--box" aria-hidden="true"></span>
+                    14 mb
+                  </span>
+                  <span class="ui-wadlist-element__date">28 oct</span>
+                </div>
+              </div>
+              <button type="button" class="ui-button ui-button-stroke ui-button--icon-only" aria-label="Open Doom 2">
+                <span class="ui-icon ui-icon--arrow" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="ui-wadlist-element">
+              <div class="ui-wadlist-element__info">
+                <p class="ui-wadlist-element__title">Sigil</p>
+                <div class="ui-wadlist-element__meta">
+                  <span class="ui-wadlist-element__size">
+                    <span class="ui-icon ui-icon--box" aria-hidden="true"></span>
+                    3 mb
+                  </span>
+                  <span class="ui-wadlist-element__date">20 oct</span>
+                </div>
+              </div>
+              <button type="button" class="ui-button ui-button-stroke ui-button--icon-only" aria-label="Open Sigil">
+                <span class="ui-icon ui-icon--arrow" aria-hidden="true"></span>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <!-- Overlay: window_profile -->
+    <div class="ui-overlay" id="overlay-profile" role="presentation">
+      <div
+        class="ui-window ui-window--profile"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="profile-title"
+        id="window-profile"
+      >
+        <div class="ui-window__header">
+          <h2 class="ui-window__title" id="profile-title">Your Profile</h2>
+          <button
+            type="button"
+            class="ui-button ui-button-stroke ui-button--icon-only"
+            data-close-overlay="overlay-profile"
+            aria-label="Close"
+          >
+            <span class="ui-icon ui-icon--close" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="ui-window__body">
+          <div class="ui-window__preview">
+            <div class="ui-avatar ui-avatar--lg" id="profile-preview">
+              <img src="images/avas/ava_1.jpg" alt="" />
+            </div>
+          </div>
+
+          <div class="ui-avatar-selector" id="avatar-selector" role="listbox" aria-label="Choose avatar">
+            <button type="button" class="ui-avatar is-selected" data-avatar="ava_1" role="option" aria-selected="true">
+              <img src="images/avas/ava_1.jpg" alt="Avatar 1" />
+            </button>
+            <button type="button" class="ui-avatar" data-avatar="ava_2" role="option" aria-selected="false">
+              <img src="images/avas/ava_2.jpg" alt="Avatar 2" />
+            </button>
+            <button type="button" class="ui-avatar" data-avatar="ava_3" role="option" aria-selected="false">
+              <img src="images/avas/ava_3.jpg" alt="Avatar 3" />
+            </button>
+            <button type="button" class="ui-avatar" data-avatar="ava_4" role="option" aria-selected="false">
+              <img src="images/avas/ava_4.jpg" alt="Avatar 4" />
+            </button>
+            <button type="button" class="ui-avatar" data-avatar="ava_5" role="option" aria-selected="false">
+              <img src="images/avas/ava_5.jpg" alt="Avatar 5" />
+            </button>
+            <button type="button" class="ui-avatar" data-avatar="ava_6" role="option" aria-selected="false">
+              <img src="images/avas/ava_6.jpg" alt="Avatar 6" />
+            </button>
+            <button type="button" class="ui-avatar" data-avatar="ava_7" role="option" aria-selected="false">
+              <img src="images/avas/ava_7.jpg" alt="Avatar 7" />
+            </button>
+            <button type="button" class="ui-avatar" data-avatar="ava_8" role="option" aria-selected="false">
+              <img src="images/avas/ava_8.jpg" alt="Avatar 8" />
+            </button>
+          </div>
+
+          <p class="ui-window__legal">
+            Pick a name and avatar. Your friends will see them when you play together.
+          </p>
+
+          <input
+            class="ui-field"
+            type="text"
+            id="field-player-name"
+            maxlength="24"
+            placeholder="Player"
+            autocomplete="nickname"
+          />
+
+          <button type="button" class="ui-button ui-button-stroke" id="btn-save-profile">
+            Save Profile
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overlay: window_addwad -->
+    <div class="ui-overlay" id="overlay-addwad" role="presentation">
+      <div
+        class="ui-window ui-window--addwad"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="addwad-title"
+        id="window-addwad"
+      >
+        <div class="ui-window__header">
+          <h2 class="ui-window__title" id="addwad-title">Add new WAD</h2>
+          <button
+            type="button"
+            class="ui-button ui-button-stroke ui-button--icon-only"
+            data-close-overlay="overlay-addwad"
+            aria-label="Close"
+          >
+            <span class="ui-icon ui-icon--close" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="ui-window__pic">
+          <img src="images/ui_grid_pics_addwad.png" alt="" />
+        </div>
+
+        <div class="ui-window__body">
+          <div class="ui-window__row">
+            <input
+              class="ui-field"
+              type="url"
+              id="field-wad-url"
+              placeholder="Paste your wad URL here"
+            />
+            <button type="button" class="ui-button ui-button-stroke" id="btn-paste-url">
+              Paste URL
+            </button>
+          </div>
+
+          <p class="ui-window__legal-sm">
+            Some credit and legal text here&amp; Learn about uploaded wads before plaing games
+          </p>
+
+          <button type="button" class="ui-button ui-button-fill-2" id="btn-save-wad">
+            Save WAD to playlist
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

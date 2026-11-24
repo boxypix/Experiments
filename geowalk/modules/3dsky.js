@@ -32,6 +32,8 @@
     let cameraElevM = null;
     let skyAbsZM = null;
     let skyAbsAltM = null;
+    let skyGroundM = 0;
+    let builtKey = "";
     let readyHook = null;
     let beforeRenderHook = null;
     let ready = false;
@@ -75,7 +77,7 @@
     }
 
     function planeMaterial(T, tex) {
-        return new T.MeshBasicMaterial({
+        const mat = new T.MeshBasicMaterial({
             map: tex,
             transparent: true,
             opacity: cfg.opacity,
@@ -84,6 +86,19 @@
             side: T.DoubleSide,
             fog: false
         });
+        // clip3d держит far камеры в ~6 км — глубину прижимаем к far, чтобы облака
+        // доходили до горизонта; края плоскости растворяются.
+        mat.onBeforeCompile = (shader) => {
+            shader.vertexShader = shader.vertexShader
+                .replace("void main() {", "varying vec2 vSkyEdge;\nvoid main() {\n  vSkyEdge = position.xy;")
+                .replace("#include <project_vertex>",
+                    "#include <project_vertex>\n  gl_Position.z = min(gl_Position.z, gl_Position.w * 0.99999);");
+            shader.fragmentShader = shader.fragmentShader
+                .replace("void main() {", "varying vec2 vSkyEdge;\nvoid main() {")
+                .replace("#include <dithering_fragment>",
+                    "#include <dithering_fragment>\n  gl_FragColor.a *= 1.0 - smoothstep(0.42, 0.5, max(abs(vSkyEdge.x), abs(vSkyEdge.y)));");
+        };
+        return mat;
     }
 
     function applyPlayerState(s) {
@@ -95,14 +110,16 @@
         if (s.cameraElevM != null && isFinite(s.cameraElevM)) cameraElevM = s.cameraElevM;
     }
 
+    // Порог затухания задан относительно земли под облаками, а не уровня моря.
     function skyFadeFactor() {
         if (cameraElevM == null || !cfg) return 1;
         const start = cfg.fadeOutStartM != null ? cfg.fadeOutStartM : 1500;
         const end = cfg.fadeOutEndM != null ? cfg.fadeOutEndM : 1800;
-        if (end <= start) return cameraElevM >= start ? 0 : 1;
-        if (cameraElevM <= start) return 1;
-        if (cameraElevM >= end) return 0;
-        return 1 - (cameraElevM - start) / (end - start);
+        const h = cameraElevM - skyGroundM;
+        if (end <= start) return h >= start ? 0 : 1;
+        if (h <= start) return 1;
+        if (h >= end) return 0;
+        return 1 - (h - start) / (end - start);
     }
 
     function updateSkyPlaneOpacity() {
@@ -112,12 +129,21 @@
         skyPlane.material.opacity = base * factor;
     }
 
+    // Плоскость должна доходить почти до горизонта (~3.5° над ним), иначе с земли
+    // видна только узкая полоса; repeat растёт вместе с размером, масштаб облаков тот же.
+    function planeLayout() {
+        const baseSize = cfg && cfg.sizeM > 0 ? cfg.sizeM : 12000;
+        const baseRep = cfg && cfg.repeat > 0 ? cfg.repeat : 3.5;
+        const altM = cfg && cfg.altM != null ? Math.abs(cfg.altM) : 1800;
+        const sizeM = Math.max(baseSize, altM * 33);
+        return { sizeM: sizeM, repeat: baseRep * sizeM / baseSize };
+    }
+
     function applyMovementDrift(dx, dy) {
         if (!cfg) return;
         if (Math.abs(dx) <= 1e-4 && Math.abs(dy) <= 1e-4) return;
-        const sizeM = cfg.sizeM > 0 ? cfg.sizeM : 12000;
-        const rep = cfg.repeat > 0 ? cfg.repeat : 3.5;
-        const uvPerM = rep / sizeM;
+        const lay = planeLayout();
+        const uvPerM = lay.repeat / lay.sizeM;
         driftU += dx * uvPerM;
         driftV += dy * uvPerM;
         updatePlaneTextureOffset();
@@ -140,16 +166,31 @@
         skyAbsAltM = null;
     }
 
+    // terrainAt кэширует 0, пока DEM-тайл не загружен; без рельефа высоту
+    // не запоминаем и пробуем снова на следующем кадре.
+    function groundUnder(GT, lng, lat) {
+        const m = map || (GT.getMap && GT.getMap());
+        if (!m || !m.getTerrain || !m.getTerrain()) return 0;
+        try {
+            const te = m.queryTerrainElevation([lng, lat]);
+            if (typeof te === "number" && isFinite(te)) return te;
+        } catch (e) { /* тайл ещё грузится */ }
+        return null;
+    }
+
     function resolveSkyAbsZM(GT) {
         const altM = cfg && cfg.altM != null ? cfg.altM : 1800;
         if (skyAbsZM != null && skyAbsAltM === altM) return skyAbsZM;
-        let ground = 0;
-        if (playerLng != null && playerLat != null) {
-            ground = GT.terrainAt(playerLng, playerLat);
-        } else {
+        let lng = playerLng;
+        let lat = playerLat;
+        if (lng == null || lat == null) {
             const o = GT.getOrigin();
-            if (o && o.lng != null) ground = GT.terrainAt(o.lng, o.lat);
+            lng = o && o.lng;
+            lat = o && o.lat;
         }
+        const ground = lng != null && lat != null ? groundUnder(GT, lng, lat) : 0;
+        if (ground == null) return skyGroundM + altM;
+        skyGroundM = ground;
         skyAbsZM = ground + altM;
         skyAbsAltM = altM;
         return skyAbsZM;
@@ -219,6 +260,7 @@
             texture.dispose();
             texture = null;
         }
+        builtKey = "";
     }
 
     function updatePlaneTextureOffset() {
@@ -238,8 +280,9 @@
 
         disposeSkyRoot();
 
-        const sizeM = cfg.sizeM > 0 ? cfg.sizeM : 12000;
-        const rep = cfg.repeat > 0 ? cfg.repeat : 3.5;
+        const lay = planeLayout();
+        const sizeM = lay.sizeM;
+        const rep = lay.repeat;
         const planeTex = texture.clone();
         applyTextureWrap(planeTex);
         planeTex.repeat.set(rep, rep);
@@ -264,9 +307,13 @@
         const T = t3();
         const GT = three();
         if (!T || !GT || !cfg || !cfg.enabled) return;
+        const lay = planeLayout();
+        const key = cfg.src + "|" + lay.sizeM + "|" + lay.repeat;
+        if (skyRoot && key === builtKey && skyRoot.parent && skyRoot.parent === GT.getScene()) return;
 
         disposeSkyRoot();
         disposeTexture();
+        builtKey = key;
         texture = makeFallbackTexture(T);
         buildSkyPlane();
 
@@ -274,7 +321,10 @@
         loader.load(
             cfg.src,
             (loaded) => {
-                if (!cfg || !cfg.enabled) return;
+                if (!cfg || !cfg.enabled || builtKey !== key) {
+                    loaded.dispose();
+                    return;
+                }
                 if (texture && texture !== loaded) texture.dispose();
                 texture = loaded;
                 applyTextureWrap(texture);
@@ -360,7 +410,6 @@
                 return;
             }
             bindHooks();
-            if (three() && three().isReady()) buildSceneContent();
         },
         tick(state) {
             if (!cfg || !cfg.enabled || !skyRoot) return;
