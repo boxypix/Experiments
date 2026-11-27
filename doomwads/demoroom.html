@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Room #y9kbd2 — Wad Nest</title>
+    <meta
+      name="description"
+      content="Demo game room — sync files, ready up, and play Doom with friends on Wad Nest."
+    />
+    <link rel="canonical" href="https://boxypix.github.io/Experiments/doomwads/demoroom.html" />
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Wad Nest" />
+    <meta property="og:title" content="Room #y9kbd2 — Wad Nest" />
+    <meta
+      property="og:description"
+      content="Demo game room — sync files, ready up, and play Doom with friends on Wad Nest."
+    />
+    <meta property="og:url" content="https://boxypix.github.io/Experiments/doomwads/demoroom.html" />
+    <meta property="og:image" content="https://boxypix.github.io/Experiments/doomwads/cover_room.jpg" />
+    <meta property="og:image:alt" content="Wad Nest — Game Room" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Room #y9kbd2 — Wad Nest" />
+    <meta
+      name="twitter:description"
+      content="Demo game room — sync files, ready up, and play Doom with friends on Wad Nest."
+    />
+    <meta name="twitter:image" content="https://boxypix.github.io/Experiments/doomwads/cover_room.jpg" />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/uikit.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+  </head>
+  <body>
+    <div class="page-shell" id="app">
+      <div class="page-shell__bg room-bg" id="room-bg" aria-hidden="true">
+        <img class="room-bg__base" src="images/bgs/bg_room1.jpg" alt="" />
+        <img class="room-bg__flash" id="room-bg-flash" src="images/bgs/bg_room2.png" alt="" />
+        <div class="room-cloud-parallax room-cloud-parallax--back" aria-hidden="true"></div>
+        <div class="room-cloud-parallax room-cloud-parallax--front" aria-hidden="true"></div>
+      </div>
+
+      <header class="menu">
+        <a class="menu__logo" href="index.html" aria-label="Wad Nest home">
+          <img src="images/logo.png" alt="Wad Nest" />
+        </a>
+
+        <nav class="menu__links" aria-label="Main">
+          <a class="menu__link text-top-menu" href="index.html#play">Play</a>
+          <a class="menu__link text-top-menu" href="index.html#credits">Credits</a>
+          <a class="menu__link text-top-menu" href="index.html#guides">Guides</a>
+        </nav>
+
+        <button type="button" class="profile-block" id="btn-profile" aria-haspopup="dialog">
+          <span class="profile-block__stack">
+            <span class="profile-block__name" id="profile-name">Player</span>
+            <span class="profile-block__meta text-links">
+              <span class="profile-block__mods" id="mods-counter">7 mods</span>
+              <span class="profile-block__change">Change name</span>
+            </span>
+          </span>
+          <span class="ui-avatar" id="profile-avatar" aria-hidden="true">
+            <img src="images/avas/ava_1.jpg" alt="" data-avatar="ava_1" />
+          </span>
+        </button>
+      </header>
+
+      <main class="page page--demoroom" id="main-page">
+        <div class="demoroom-layout">
+        <div class="room-stage">
+          <section
+            class="ui-window ui-window--room"
+            aria-labelledby="room-title"
+            id="window-room"
+          >
+            <div class="ui-window__header">
+              <img
+                class="ui-window__helmet"
+                src="images/room_helmet.png"
+                alt=""
+                width="40"
+                height="40"
+              />
+              <div class="ui-window__title-row">
+                <h1 class="ui-window__title" id="room-title">Room</h1>
+                <span class="ui-window__room-id">#y9kbd2</span>
+              </div>
+              <div class="ui-window__header-actions">
+                <button type="button" class="ui-button ui-button-stroke" id="btn-console">
+                  Console
+                </button>
+              </div>
+            </div>
+
+            <div class="ui-window__invite">
+              <div class="ui-window__invite-actions">
+                <div class="ui-field">
+                  <input
+                    class="ui-field__input"
+                    type="text"
+                    id="field-game-link"
+                    value="https://doomnest.com/r/y9kbd2"
+                    readonly
+                    aria-label="Game invite link"
+                  />
+                </div>
+                <button type="button" class="ui-button ui-button-fill-1" id="btn-copy-link">
+                  Copy invite link
+                </button>
+              </div>
+              <div class="ui-window__tip">
+                <span class="ui-icon ui-icon--team" aria-hidden="true"></span>
+                <p>
+                  Copy this link and share it with your friends to play together. Make sure
+                  everyone joins and syncs their game files before the game starts.
+                </p>
+              </div>
+            </div>
+
+            <div class="ui-window__stage" id="room-stage-play" hidden>
+              <div class="ui-window__countdown-wrap" id="room-countdown-wrap" hidden>
+                <p class="ui-window__countdown" id="room-countdown" aria-live="polite">5</p>
+                <p class="ui-window__countdown-note text-body">Have a great time playing!</p>
+              </div>
+              <div class="ui-window__game" id="room-game" hidden>
+                <div class="ui-fullscreen-tip" id="fullscreen-tip" hidden>
+                  Press ESC to exit fullscreen
+                </div>
+                <!-- Temporary stand-in for the future game viewport -->
+                <img src="images/gifs/temp1.gif" alt="" width="640" height="400" />
+              </div>
+            </div>
+
+            <div class="ui-window__scroll" id="room-lobby">
+              <div class="ui-window__players">
+                <p class="ui-window__label" id="players-label">Players (1)</p>
+                <div class="ui-window__players-list" id="players-list">
+                  <!-- Host / You -->
+                  <div
+                    class="ui-room-playerrow"
+                    data-player="self"
+                    data-state="synced"
+                    id="player-self"
+                  >
+                    <div class="ui-avatar ui-room-playerrow__avatar" id="room-self-avatar">
+                      <img src="images/avas/ava_1.jpg" alt="" />
+                    </div>
+                    <div class="ui-room-playerrow__info">
+                      <div class="ui-room-playerrow__roles">
+                        <span class="ui-room-playerrow__role ui-room-playerrow__role--host">Host</span>
+                        <span class="ui-room-playerrow__role">Your</span>
+                      </div>
+                      <p class="ui-room-playerrow__name" id="room-self-name">Player</p>
+                    </div>
+                    <div class="ui-room-playerrow__status">
+                      <p class="ui-room-playerrow__status-label" data-status-label>Synced</p>
+                      <div class="ui-room-playerrow__progress">
+                        <div class="ui-room-playerrow__bar" aria-hidden="true">
+                          <span class="ui-room-playerrow__bar-fill" data-bar-fill></span>
+                        </div>
+                        <p class="ui-room-playerrow__pct" data-pct>0%</p>
+                      </div>
+                      <p class="ui-room-playerrow__synced-pct">100%</p>
+                      <p class="ui-room-playerrow__ready">Ready!</p>
+                    </div>
+                  </div>
+
+                  <!-- Guest — join 1s, sync 4s -->
+                  <div
+                    class="ui-room-playerrow is-pending"
+                    data-player="guest-a"
+                    data-state="syncing"
+                    data-join-ms="1000"
+                    data-sync-ms="4000"
+                  >
+                    <div class="ui-avatar ui-room-playerrow__avatar">
+                      <img src="images/avas/ava_2.jpg" alt="" />
+                    </div>
+                    <div class="ui-room-playerrow__info">
+                      <div class="ui-room-playerrow__roles">
+                        <span class="ui-room-playerrow__role">Guest</span>
+                      </div>
+                      <p class="ui-room-playerrow__name">Alexey BFG</p>
+                    </div>
+                    <div class="ui-room-playerrow__status">
+                      <p class="ui-room-playerrow__status-label" data-status-label>Syncing Game Files</p>
+                      <div class="ui-room-playerrow__progress">
+                        <div class="ui-room-playerrow__bar" aria-hidden="true">
+                          <span class="ui-room-playerrow__bar-fill" data-bar-fill></span>
+                        </div>
+                        <p class="ui-room-playerrow__pct" data-pct>0%</p>
+                      </div>
+                      <p class="ui-room-playerrow__synced-pct">100%</p>
+                      <p class="ui-room-playerrow__ready">Ready!</p>
+                    </div>
+                  </div>
+
+                  <!-- Guest — join 1.9s, sync 8s -->
+                  <div
+                    class="ui-room-playerrow is-pending"
+                    data-player="guest-b"
+                    data-state="syncing"
+                    data-join-ms="1900"
+                    data-sync-ms="8000"
+                  >
+                    <div class="ui-avatar ui-room-playerrow__avatar">
+                      <img src="images/avas/ava_3.jpg" alt="" />
+                    </div>
+                    <div class="ui-room-playerrow__info">
+                      <div class="ui-room-playerrow__roles">
+                        <span class="ui-room-playerrow__role">Guest</span>
+                      </div>
+                      <p class="ui-room-playerrow__name">Some Third Player</p>
+                    </div>
+                    <div class="ui-room-playerrow__status">
+                      <p class="ui-room-playerrow__status-label" data-status-label>Syncing Game Files</p>
+                      <div class="ui-room-playerrow__progress">
+                        <div class="ui-room-playerrow__bar" aria-hidden="true">
+                          <span class="ui-room-playerrow__bar-fill" data-bar-fill></span>
+                        </div>
+                        <p class="ui-room-playerrow__pct" data-pct>0%</p>
+                      </div>
+                      <p class="ui-room-playerrow__synced-pct">100%</p>
+                      <p class="ui-room-playerrow__ready">Ready!</p>
+                    </div>
+                  </div>
+
+                  <!-- Guest — join 3s, sync 3s -->
+                  <div
+                    class="ui-room-playerrow is-pending"
+                    data-player="guest-c"
+                    data-state="syncing"
+                    data-join-ms="3000"
+                    data-sync-ms="3000"
+                  >
+                    <div class="ui-avatar ui-room-playerrow__avatar">
+                      <img src="images/avas/ava_4.jpg" alt="" />
+                    </div>
+                    <div class="ui-room-playerrow__info">
+                      <div class="ui-room-playerrow__roles">
+                        <span class="ui-room-playerrow__role">Guest</span>
+                      </div>
+                      <p class="ui-room-playerrow__name">Player Four</p>
+                    </div>
+                    <div class="ui-room-playerrow__status">
+                      <p class="ui-room-playerrow__status-label" data-status-label>Syncing Game Files</p>
+                      <div class="ui-room-playerrow__progress">
+                        <div class="ui-room-playerrow__bar" aria-hidden="true">
+                          <span class="ui-room-playerrow__bar-fill" data-bar-fill></span>
+                        </div>
+                        <p class="ui-room-playerrow__pct" data-pct>0%</p>
+                      </div>
+                      <p class="ui-room-playerrow__synced-pct">100%</p>
+                      <p class="ui-room-playerrow__ready">Ready!</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ui-ready-bar" id="ready-bar" data-state="idle">
+              <p class="ui-ready-bar__hint ui-ready-bar__hint-idle">
+                All set! Let everyone know you’re ready
+              </p>
+              <p class="ui-ready-bar__hint ui-ready-bar__hint-ready">
+                You’re ready! Waiting for other players…
+              </p>
+              <p class="ui-ready-bar__hint ui-ready-bar__hint-playing">
+                Game started! Go fullscreen for the best experience.<br />
+                Press ESC to exit fullscreen.
+              </p>
+              <button
+                type="button"
+                class="ui-button ui-button-fill-2 ui-ready-bar__btn-ready"
+                id="btn-im-ready"
+              >
+                <span class="ui-icon ui-icon--ok" aria-hidden="true"></span>
+                I’m Ready
+              </button>
+              <button
+                type="button"
+                class="ui-button ui-button-fill-2 ui-ready-bar__btn-cancel"
+                id="btn-cancel-ready"
+              >
+                <span class="ui-icon ui-icon--close" aria-hidden="true"></span>
+                Cancel Ready
+              </button>
+              <button
+                type="button"
+                class="ui-button ui-button-fill-2 ui-ready-bar__btn-fullscreen"
+                id="btn-fullscreen"
+              >
+                <span class="ui-icon ui-icon--fullscreen" aria-hidden="true"></span>
+                Enter Fullscreen
+              </button>
+            </div>
+          </section>
+        </div>
+
+          <section
+            class="ui-window ui-window--console"
+            id="window-console"
+            aria-labelledby="console-title"
+            hidden
+          >
+            <img
+              class="ui-console__bg"
+              src="images/ui_consolebg.png"
+              alt=""
+              width="400"
+              aria-hidden="true"
+            />
+            <div class="ui-window__header">
+              <h2 class="ui-window__title" id="console-title">Console</h2>
+              <button
+                type="button"
+                class="ui-button ui-button-stroke ui-button--icon-only"
+                id="btn-close-console"
+                aria-label="Close console"
+              >
+                <span class="ui-icon ui-icon--close" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="ui-console" id="console-view">
+              <pre class="ui-console__log" id="console-log" aria-live="polite"></pre>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Overlay: window_profile -->
+    <div class="ui-overlay" id="overlay-profile" role="presentation">
+      <div
+        class="ui-window ui-window--profile"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="profile-title"
+        id="window-profile"
+      >
+        <div class="ui-window__header">
+          <h2 class="ui-window__title" id="profile-title">Your Profile</h2>
+          <button
+            type="button"
+            class="ui-button ui-button-stroke ui-button--icon-only"
+            data-close-overlay="overlay-profile"
+            aria-label="Close"
+          >
+            <span class="ui-icon ui-icon--close" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="ui-window__body">
+          <div class="ui-window__preview">
+            <div class="ui-avatar ui-avatar--lg" id="profile-preview">
+              <img src="images/avas/ava_1.jpg" alt="" />
+            </div>
+          </div>
+
+          <div class="ui-avatar-selector" id="avatar-selector" role="listbox" aria-label="Choose avatar">
+            <button type="button" class="ui-avatar is-selected" data-avatar="ava_1" role="option" aria-selected="true">
+              <img src="images/avas/ava_1.jpg" alt="Avatar 1" />
+            </button>
+            <button type="button" class="ui-avatar" data-avatar="ava_2" role="option" aria-selected="false">
+              <img src="images/avas/ava_2.jpg" alt="Avatar 2" />
+            </button>
+            <button type="button" class="ui-avatar" data-avatar="ava_3" role="option" aria-selected="false">
+              <img src="images/avas/ava_3.jpg" alt="Avatar 3" />
+            </button>
+            <button type="button" class="ui-avatar" data-avatar="ava_4" role="option" aria-selected="false">
+              <img src="images/avas/ava_4.jpg" alt="Avatar 4" />
+            </button>
+            <button type="button" class="ui-avatar" data-avatar="ava_5" role="option" aria-selected="false">
+              <img src="images/avas/ava_5.jpg" alt="Avatar 5" />
+            </button>
+            <button type="button" class="ui-avatar" data-avatar="ava_6" role="option" aria-selected="false">
+              <img src="images/avas/ava_6.jpg" alt="Avatar 6" />
+            </button>
+            <button type="button" class="ui-avatar" data-avatar="ava_7" role="option" aria-selected="false">
+              <img src="images/avas/ava_7.jpg" alt="Avatar 7" />
+            </button>
+            <button type="button" class="ui-avatar" data-avatar="ava_8" role="option" aria-selected="false">
+              <img src="images/avas/ava_8.jpg" alt="Avatar 8" />
+            </button>
+          </div>
+
+          <p class="ui-window__legal">
+            Pick a name and avatar. Your friends will see them when you play together.
+          </p>
+
+          <input
+            class="ui-field"
+            type="text"
+            id="field-player-name"
+            maxlength="24"
+            placeholder="Player"
+            autocomplete="nickname"
+          />
+
+          <button type="button" class="ui-button ui-button-stroke" id="btn-save-profile">
+            Save Profile
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/demoroom.js"></script>
+  </body>
+</html>

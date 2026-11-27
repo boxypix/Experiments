@@ -194,6 +194,18 @@
   flex-wrap: wrap;
 }
 
+.h1-header__join {
+  flex-shrink: 0;
+}
+
+.h1-header__or {
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--doom-gray);
+  white-space: nowrap;
+}
+
 .h1-header__online {
   color: var(--doom-green);
   text-shadow: 0 0 37px #73ff00;
@@ -478,5 +490,150 @@
 
   .guide__text {
     width: 100%;
+  }
+}
+
+/* ——— Demo room background ——— */
+.room-bg {
+  background: #000;
+}
+
+.room-bg__base,
+.room-bg__flash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+.room-bg__base {
+  z-index: 0;
+}
+
+.room-bg__flash {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.room-bg__flash.is-flashing {
+  animation: room-bg-flash 1.6s ease-in-out forwards;
+}
+
+@keyframes room-bg-flash {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Bottom cloud parallax — copied from sidorkin.dev/treem/sandbox (2 layers) */
+.room-cloud-parallax {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background-image: url("../images/sb_cloud.png");
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  background-size: auto 100%;
+  will-change: background-position;
+}
+
+.room-cloud-parallax--back {
+  height: 380px;
+  z-index: 2;
+  opacity: 0.92;
+  animation: room-cloud-drift-back 100s linear infinite;
+}
+
+.room-cloud-parallax--front {
+  height: 300px;
+  z-index: 3;
+  opacity: 0.62;
+  background-position: 160px bottom;
+  animation: room-cloud-drift-front 18s linear infinite;
+}
+
+@keyframes room-cloud-drift-back {
+  from {
+    background-position: 0 bottom;
+  }
+  to {
+    background-position: calc(-1269px * 380 / 581) bottom;
+  }
+}
+
+@keyframes room-cloud-drift-front {
+  from {
+    background-position: 160px bottom;
+  }
+  to {
+    background-position: calc(160px - 1269px * 300 / 581) bottom;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room-cloud-parallax {
+    animation: none;
+  }
+}
+
+/* ——— Demo room page ——— */
+.page--demoroom {
+  align-items: stretch;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.demoroom-layout {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 1036px;
+  margin: 0 auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.room-stage {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  width: 100%;
+  max-width: 600px;
+  flex: 1 1 600px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.demoroom-layout:has(#window-console:not([hidden])) {
+  justify-content: center;
+}
+
+@media (max-width: 1100px) {
+  .demoroom-layout {
+    flex-direction: column;
+    overflow: auto;
+  }
+
+  .room-stage,
+  .ui-window--console {
+    max-width: 600px;
+    width: 100%;
+    height: auto;
+    max-height: none;
   }
 }

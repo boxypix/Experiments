@@ -87,6 +87,11 @@
         <section class="content" id="content">
           <div class="content__top">
             <div class="h1-header">
+              <button type="button" class="ui-button ui-button-stroke h1-header__join">
+                <span class="ui-icon ui-icon--door" aria-hidden="true"></span>
+                Join
+              </button>
+              <span class="h1-header__or">or</span>
               <h1 class="text-h1">Create a party</h1>
               <span class="text-h1 h1-header__online">online</span>
               <span class="online-pulse" aria-hidden="true">
@@ -104,7 +109,14 @@
             </div>
 
             <div class="cards-row">
-              <article class="ui-grid-card1">
+              <article
+                class="ui-grid-card1"
+                role="button"
+                tabindex="0"
+                data-open-creategame
+                data-mode="coop"
+                aria-label="Create Co-op party"
+              >
                 <div class="ui-grid-card1__pic">
                   <img src="images/ui_grid_pics_coop.png" alt="" />
                 </div>
@@ -116,13 +128,20 @@
                   <span class="ui-icon ui-icon--team" aria-hidden="true"></span>
                   <span>1–4 players</span>
                 </div>
-                <button type="button" class="ui-button ui-button-fill-1 ui-grid-card1__btn">
+                <span class="ui-button ui-button-fill-1 ui-grid-card1__btn" aria-hidden="true">
                   <span class="ui-icon ui-icon--game" aria-hidden="true"></span>
                   Create Party
-                </button>
+                </span>
               </article>
 
-              <article class="ui-grid-card1">
+              <article
+                class="ui-grid-card1"
+                role="button"
+                tabindex="0"
+                data-open-creategame
+                data-mode="deathmatch"
+                aria-label="Create Deathmatch party"
+              >
                 <div class="ui-grid-card1__pic">
                   <img src="images/ui_grid_pics_dm.png" alt="" />
                 </div>
@@ -134,10 +153,35 @@
                   <span class="ui-icon ui-icon--team" aria-hidden="true"></span>
                   <span>1–8 players</span>
                 </div>
-                <button type="button" class="ui-button ui-button-fill-1 ui-grid-card1__btn">
+                <span class="ui-button ui-button-fill-1 ui-grid-card1__btn" aria-hidden="true">
                   <span class="ui-icon ui-icon--game" aria-hidden="true"></span>
                   Create Party
-                </button>
+                </span>
+              </article>
+
+              <article
+                class="ui-grid-card1"
+                role="button"
+                tabindex="0"
+                data-open-creategame
+                data-mode="single"
+                aria-label="Play Single-player"
+              >
+                <div class="ui-grid-card1__pic">
+                  <img src="images/ui_grid_pics_signle.png" alt="" />
+                </div>
+                <h2 class="text-card-header">Single-player</h2>
+                <p class="ui-grid-card1__desc">
+                  No teammates. No backup. Just you and the demons.
+                </p>
+                <div class="ui-players">
+                  <span class="ui-icon ui-icon--single" aria-hidden="true"></span>
+                  <span>1 player</span>
+                </div>
+                <span class="ui-button ui-button-fill-1 ui-grid-card1__btn" aria-hidden="true">
+                  <span class="ui-icon ui-icon--game" aria-hidden="true"></span>
+                  Play
+                </span>
               </article>
             </div>
           </div>
@@ -427,6 +471,224 @@
 
           <button type="button" class="ui-button ui-button-fill-2" id="btn-save-wad">
             Save WAD to playlist
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overlay: window_creategame -->
+    <div class="ui-overlay ui-overlay--left" id="overlay-creategame" role="presentation">
+      <div
+        class="ui-window ui-window--creategame"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="creategame-title"
+        id="window-creategame"
+      >
+        <div class="ui-window__header">
+          <h2 class="ui-window__title" id="creategame-title">Create a Room</h2>
+          <button
+            type="button"
+            class="ui-button ui-button-stroke ui-button--icon-only"
+            data-close-overlay="overlay-creategame"
+            aria-label="Close"
+          >
+            <span class="ui-icon ui-icon--close" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="ui-window__scroll">
+          <div class="ui-window__pic">
+            <img id="creategame-mode-pic" src="images/ui_grid_pics_coop.png" alt="" />
+          </div>
+
+          <div class="ui-window__field-group">
+            <p class="ui-window__label">Game Preset</p>
+            <div class="ui-dropdown" data-dropdown="preset">
+              <button
+                type="button"
+                class="ui-field ui-field--control"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+              >
+                <span class="ui-icon ui-icon--box" aria-hidden="true"></span>
+                <span class="ui-field__value" data-dropdown-label>Doom 2 (vanilla) - 14 mb</span>
+                <span class="ui-icon ui-icon--chevron" aria-hidden="true"></span>
+              </button>
+              <ul class="ui-dropdownmenu" role="listbox" hidden>
+                <li>
+                  <button type="button" class="ui-dropdownmenu__option" role="option" aria-selected="true" data-value="doom2">
+                    Doom 2 (vanilla) - 14 mb
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="ui-dropdownmenu__option" role="option" aria-selected="false" data-value="freedoom">
+                    Freedoom - 8 mb
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="ui-dropdownmenu__option" role="option" aria-selected="false" data-value="heretic">
+                    Heretic - 8 mb
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <p class="ui-window__hint" id="creategame-preset-hint">
+              Game files are downloaded once and saved on your device. 1 file · 14 MB download
+            </p>
+          </div>
+
+          <div class="ui-window__mode-row">
+            <div class="ui-window__field-group">
+              <p class="ui-window__label">Game Mode</p>
+              <div class="ui-dropdown" data-dropdown="mode">
+                <button
+                  type="button"
+                  class="ui-field ui-field--control"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                >
+                  <span class="ui-icon ui-icon--game" aria-hidden="true"></span>
+                  <span class="ui-field__value" data-dropdown-label>Co-op — Play Together</span>
+                  <span class="ui-icon ui-icon--chevron" aria-hidden="true"></span>
+                </button>
+                <ul class="ui-dropdownmenu" role="listbox" hidden>
+                  <li>
+                    <button
+                      type="button"
+                      class="ui-dropdownmenu__option"
+                      role="option"
+                      aria-selected="true"
+                      data-value="coop"
+                      data-image="images/ui_grid_pics_coop.png"
+                    >
+                      Co-op — Play Together
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      class="ui-dropdownmenu__option"
+                      role="option"
+                      aria-selected="false"
+                      data-value="deathmatch"
+                      data-image="images/ui_grid_pics_dm.png"
+                    >
+                      Deathmatch — Fight Friends
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      class="ui-dropdownmenu__option"
+                      role="option"
+                      aria-selected="false"
+                      data-value="single"
+                      data-image="images/ui_grid_pics_signle.png"
+                    >
+                      Single-player — Play Solo
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="ui-window__field-group ui-window__map">
+              <p class="ui-window__label">Map</p>
+              <div class="ui-dropdown" data-dropdown="map">
+                <button
+                  type="button"
+                  class="ui-field ui-field--control"
+                  aria-haspopup="listbox"
+                  aria-expanded="false"
+                >
+                  <span class="ui-field__value" data-dropdown-label>01</span>
+                  <span class="ui-icon ui-icon--chevron" aria-hidden="true"></span>
+                </button>
+                <ul class="ui-dropdownmenu" role="listbox" hidden>
+                  <li><button type="button" class="ui-dropdownmenu__option" role="option" aria-selected="true" data-value="01">01</button></li>
+                  <li><button type="button" class="ui-dropdownmenu__option" role="option" aria-selected="false" data-value="02">02</button></li>
+                  <li><button type="button" class="ui-dropdownmenu__option" role="option" aria-selected="false" data-value="03">03</button></li>
+                  <li><button type="button" class="ui-dropdownmenu__option" role="option" aria-selected="false" data-value="04">04</button></li>
+                  <li><button type="button" class="ui-dropdownmenu__option" role="option" aria-selected="false" data-value="05">05</button></li>
+                  <li><button type="button" class="ui-dropdownmenu__option" role="option" aria-selected="false" data-value="06">06</button></li>
+                  <li><button type="button" class="ui-dropdownmenu__option" role="option" aria-selected="false" data-value="07">07</button></li>
+                  <li><button type="button" class="ui-dropdownmenu__option" role="option" aria-selected="false" data-value="08">08</button></li>
+                  <li><button type="button" class="ui-dropdownmenu__option" role="option" aria-selected="false" data-value="09">09</button></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="ui-window__field-group">
+            <p class="ui-window__label">Difficulty</p>
+            <div class="ui-dropdown" data-dropdown="difficulty">
+              <button
+                type="button"
+                class="ui-field ui-field--control"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+              >
+                <span class="ui-icon ui-icon--hard" aria-hidden="true"></span>
+                <span class="ui-field__value" data-dropdown-label>3/5 - <strong>Hurt Me Plenty</strong></span>
+                <span class="ui-icon ui-icon--chevron" aria-hidden="true"></span>
+              </button>
+              <ul class="ui-dropdownmenu" role="listbox" hidden>
+                <li>
+                  <button type="button" class="ui-dropdownmenu__option" role="option" aria-selected="false" data-value="1" data-label-html="1/5 - <strong>I'm Too Young to Die</strong>">
+                    1/5 - I'm Too Young to Die
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="ui-dropdownmenu__option" role="option" aria-selected="false" data-value="2" data-label-html="2/5 - <strong>Hey, Not Too Rough</strong>">
+                    2/5 - Hey, Not Too Rough
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="ui-dropdownmenu__option" role="option" aria-selected="true" data-value="3" data-label-html="3/5 - <strong>Hurt Me Plenty</strong>">
+                    3/5 - Hurt Me Plenty
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="ui-dropdownmenu__option" role="option" aria-selected="false" data-value="4" data-label-html="4/5 - <strong>Ultra-Violence</strong>">
+                    4/5 - Ultra-Violence
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="ui-dropdownmenu__option" role="option" aria-selected="false" data-value="5" data-label-html="5/5 - <strong>Nightmare!</strong>">
+                    5/5 - Nightmare!
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="ui-window__player-row">
+          <div class="ui-avatar" id="creategame-avatar" aria-hidden="true">
+            <img src="images/avas/ava_1.jpg" alt="" />
+          </div>
+          <div class="ui-window__field-group">
+            <p class="ui-window__label">Your Player Name</p>
+            <div class="ui-field">
+              <span class="ui-icon ui-icon--single" aria-hidden="true"></span>
+              <input
+                class="ui-field__input"
+                type="text"
+                id="field-creategame-name"
+                maxlength="24"
+                placeholder="Player"
+                autocomplete="nickname"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="ui-window__cta">
+          <p class="ui-window__cta-note">Setting up your game may take a moment</p>
+          <button type="button" class="ui-button ui-button-fill-1" id="btn-create-room">
+            <span class="ui-icon ui-icon--game" aria-hidden="true"></span>
+            Create Room
           </button>
         </div>
       </div>
