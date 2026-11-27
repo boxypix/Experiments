@@ -426,9 +426,14 @@
   }
 
   // Copy invite link
+  if (els.fieldGameLink) {
+    els.fieldGameLink.value = window.location.href;
+  }
+
   if (els.btnCopyLink && els.fieldGameLink) {
     els.btnCopyLink.addEventListener("click", async () => {
-      const link = els.fieldGameLink.value;
+      const link = window.location.href;
+      els.fieldGameLink.value = link;
       try {
         if (navigator.clipboard?.writeText) {
           await navigator.clipboard.writeText(link);
