@@ -1,3 +1,16 @@
+const themeSwitch = document.querySelector('#dark-theme');
+themeSwitch.checked = document.documentElement.dataset.theme === 'dark';
+themeSwitch.addEventListener('change', () => {
+  const theme = themeSwitch.checked ? 'dark' : 'light';
+  document.documentElement.dataset.theme = theme;
+  try {
+    localStorage.setItem(themeStorageKey, theme);
+  } catch {
+    // Keep the selected theme for this visit if storage is unavailable.
+  }
+});
+themeSwitch.closest('label').hidden = false;
+
 const dialog = document.querySelector('#lightbox');
 const preview = dialog.querySelector('img');
 const caption = dialog.querySelector('#photo-caption');
